@@ -1,3 +1,4 @@
+
 package com.movieticket.backend.config;
 
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
@@ -30,18 +31,16 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 public class SecurityConfig {
 
     @Bean
-        public FilterRegistrationBean<JwtAuthenticationFilter>
-                jwtAuthenticationFilterRegistration(
-                        JwtAuthenticationFilter filter) {
+    public FilterRegistrationBean<JwtAuthenticationFilter>
+            jwtAuthenticationFilterRegistration(
+                    JwtAuthenticationFilter filter) {
 
-            FilterRegistrationBean<JwtAuthenticationFilter> registration =
-                    new FilterRegistrationBean<>(filter);
+        FilterRegistrationBean<JwtAuthenticationFilter> registration =
+                new FilterRegistrationBean<>(filter);
 
-            // Register this filter only inside Spring Security.
-            registration.setEnabled(false);
-
-            return registration;
-        }
+        registration.setEnabled(false);
+        return registration;
+    }
 
     @Bean
     public JwtAuthenticationFilter jwtAuthenticationFilter(
@@ -62,7 +61,6 @@ public class SecurityConfig {
 
         http
             .cors(Customizer.withDefaults())
-
             .csrf(AbstractHttpConfigurer::disable)
 
             .sessionManagement(session ->
@@ -73,119 +71,41 @@ public class SecurityConfig {
 
             .authorizeHttpRequests(auth -> auth
 
-                // Allow browser preflight requests
-                .requestMatchers(HttpMethod.OPTIONS, "/**")
-                .permitAll()
+                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
-                // Public authentication endpoints
-                .requestMatchers("/api/auth/**")
-                .permitAll()
+                .requestMatchers("/api/auth/**").permitAll()
 
-                // Public movie browsing
-                .requestMatchers(
-                    HttpMethod.GET,
-                    "/api/movies/**"
-                ).permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/movies/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/cinemas/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/screens/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/showtimes/**").permitAll()
 
-                // Public cinema browsing
-                .requestMatchers(
-                    HttpMethod.GET,
-                    "/api/cinemas/**"
-                ).permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/movies", "/api/movies/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PUT, "/api/movies/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.DELETE, "/api/movies/**").hasRole("ADMIN")
 
-                // Public screen and seat browsing
-                .requestMatchers(
-                    HttpMethod.GET,
-                    "/api/screens/**"
-                ).permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/cinemas/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PUT, "/api/cinemas/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.DELETE, "/api/cinemas/**").hasRole("ADMIN")
 
-                // Public showtime browsing
-                .requestMatchers(
-                    HttpMethod.GET,
-                    "/api/showtimes/**"
-                ).permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/screens/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PUT, "/api/screens/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.DELETE, "/api/screens/**").hasRole("ADMIN")
 
-                // Admin-only movie management
-                .requestMatchers(
-                    HttpMethod.POST,
-                    "/api/movies",
-                    "/api/movies/**"
-                ).hasRole("ADMIN")
+                .requestMatchers(HttpMethod.POST, "/api/showtimes/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PUT, "/api/showtimes/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.DELETE, "/api/showtimes/**").hasRole("ADMIN")
 
-                .requestMatchers(
-                    HttpMethod.PUT,
-                    "/api/movies/**"
-                ).hasRole("ADMIN")
-
-                .requestMatchers(
-                    HttpMethod.DELETE,
-                    "/api/movies/**"
-                ).hasRole("ADMIN")
-
-                // Admin-only cinema management
-                .requestMatchers(
-                    HttpMethod.POST,
-                    "/api/cinemas/**"
-                ).hasRole("ADMIN")
-
-                .requestMatchers(
-                    HttpMethod.PUT,
-                    "/api/cinemas/**"
-                ).hasRole("ADMIN")
-
-                .requestMatchers(
-                    HttpMethod.DELETE,
-                    "/api/cinemas/**"
-                ).hasRole("ADMIN")
-
-                // Admin-only screen and seat management
-                .requestMatchers(
-                    HttpMethod.POST,
-                    "/api/screens/**"
-                ).hasRole("ADMIN")
-
-                .requestMatchers(
-                    HttpMethod.PUT,
-                    "/api/screens/**"
-                ).hasRole("ADMIN")
-
-                .requestMatchers(
-                    HttpMethod.DELETE,
-                    "/api/screens/**"
-                ).hasRole("ADMIN")
-
-                // Admin-only showtime management
-                .requestMatchers(
-                    HttpMethod.POST,
-                    "/api/showtimes/**"
-                ).hasRole("ADMIN")
-
-                .requestMatchers(
-                    HttpMethod.PUT,
-                    "/api/showtimes/**"
-                ).hasRole("ADMIN")
-
-                .requestMatchers(
-                    HttpMethod.DELETE,
-                    "/api/showtimes/**"
-                ).hasRole("ADMIN")
-
-                // All remaining endpoints require authentication
-                // Customer-only booking endpoints
                 .requestMatchers("/api/bookings", "/api/bookings/**")
                 .hasRole("CUSTOMER")
 
-                // All remaining endpoints require authentication
                 .anyRequest().authenticated()
             )
 
             .httpBasic(AbstractHttpConfigurer::disable)
-
             .formLogin(AbstractHttpConfigurer::disable)
-
             .logout(AbstractHttpConfigurer::disable)
 
-            // JWT authentication filter
             .addFilterBefore(
                 jwtAuthenticationFilter,
                 UsernamePasswordAuthenticationFilter.class
@@ -194,22 +114,20 @@ public class SecurityConfig {
         return http.build();
     }
 
-    // BCrypt password encryption
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
-    // React frontend CORS configuration
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
 
-        CorsConfiguration configuration =
-                new CorsConfiguration();
+        CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOrigins(
-            List.of("http://localhost:5173")
-        );
+        configuration.setAllowedOrigins(List.of(
+            "http://localhost:5173",
+            "https://YOUR-FRONTEND-URL"
+        ));
 
         configuration.setAllowedMethods(
             List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
@@ -228,10 +146,7 @@ public class SecurityConfig {
         UrlBasedCorsConfigurationSource source =
                 new UrlBasedCorsConfigurationSource();
 
-        source.registerCorsConfiguration(
-            "/**",
-            configuration
-        );
+        source.registerCorsConfiguration("/**", configuration);
 
         return source;
     }
