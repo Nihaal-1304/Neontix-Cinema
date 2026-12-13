@@ -1,0 +1,576 @@
+
+/* =========================================
+   MAIN TICKET PAGE
+========================================= */
+
+.ticket-page {
+  min-height: 100vh;
+  width: 100%;
+  padding: 30px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background:
+    radial-gradient(ellipse at 15% 20%, #48105b, transparent 40%),
+    radial-gradient(ellipse at 85% 85%, #064b50, transparent 40%),
+    #0d0820;
+}
+
+.ticket-container {
+  width: 100%;
+  max-width: 440px;
+  min-height: 980px;
+  padding: 18px 18px 115px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #49345f;
+  border-radius: 38px;
+  background: linear-gradient(160deg, #211035, #100b24 70%, #15112d);
+  box-shadow: 0 0 45px #0008;
+  color: white;
+  box-sizing: border-box;
+}
+
+.ticket-container * {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.ticket-header {
+  height: 55px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ticket-header h2 {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.ticket-icon {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #75618a;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: white;
+  text-decoration: none;
+}
+
+/* =========================================
+   MOVIE POSTER STACK
+========================================= */
+
+.poster-stack {
+  width: 100%;
+  height: 380px;
+  margin-top: 15px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.poster-stack img {
+  position: absolute;
+  width: 57%;
+  height: 340px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px #0008;
+}
+
+.poster-back-left {
+  transform: translateX(-65px) rotate(-5deg) scale(.88);
+  opacity: .65;
+  filter: brightness(.65);
+}
+
+.poster-back-right {
+  transform: translateX(65px) rotate(5deg) scale(.88);
+  opacity: .65;
+  filter: brightness(.65);
+}
+
+.poster-stack .poster-main {
+  z-index: 2;
+  width: 58%;
+  height: 350px;
+  border: 2px solid #a52dba;
+  box-shadow: 0 0 25px #a52dba55;
+}
+
+/* =========================================
+   SELECTED MOVIE INFORMATION
+========================================= */
+
+.ticket-movie-info {
+  width: 100%;
+  padding: 14px 10px 20px;
+  text-align: center;
+}
+
+.ticket-movie-info h2 {
+  margin: 0 0 6px;
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.ticket-movie-info p {
+  margin: 0;
+  color: #aaa0bb;
+  font-size: 13px;
+}
+
+.ticket-movie-meta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 12px;
+  color: #f2c96b;
+  font-size: 12px;
+}
+
+.ticket-movie-meta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* =========================================
+   DIGITAL TICKET CARD
+========================================= */
+
+.digital-ticket {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 22px 19px 16px;
+  background: #fff;
+  color: #171323;
+  border-radius: 20px;
+  position: relative;
+  z-index: 3;
+  box-shadow: 0 12px 35px #0005;
+}
+
+.ticket-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 13px;
+}
+
+.ticket-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ticket-details span {
+  font-size: 10px;
+  color: #817b89;
+}
+
+.ticket-details strong {
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ticket-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px dashed #b8afc1;
+  margin-top: 16px;
+  padding-top: 13px;
+}
+
+.ticket-total span {
+  color: #777;
+  font-size: 11px;
+}
+
+.ticket-total strong {
+  color: #a51b83;
+  font-size: 16px;
+}
+
+/* =========================================
+   BARCODE
+========================================= */
+
+.barcode {
+  height: 55px;
+  margin-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.barcode span {
+  background: #171323;
+  display: block;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.ticket-code {
+  text-align: center;
+  font-size: 8px;
+  color: #777;
+  margin-top: 9px;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   CHOOSE SEATS BUTTON
+========================================= */
+
+.choose-seats-button {
+  width: 100%;
+  max-width: 360px;
+  min-height: 48px;
+  margin: 16px auto 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  border-radius: 13px;
+  background: linear-gradient(100deg, #b01681, #05bfa9);
+  color: white;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =========================================
+   BOTTOM NAVIGATION
+========================================= */
+
+.ticket-bottom-nav {
+  position: absolute;
+  bottom: 28px;
+  left: 0;
+  right: 0;
+  min-height: 68px;
+  padding: 10px 8px;
+  border-top: 1px solid #49345f;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: #130d28;
+}
+
+.bottom-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  background: transparent;
+  color: #9b8ba9;
+  text-decoration: none;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.bottom-nav-item.selected {
+  color: #19e3c0;
+}
+
+.bottom-nav-item.selected svg {
+  background: linear-gradient(135deg, #c51c91, #05bfa9);
+  color: white;
+  padding: 7px;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+}
+
+.ticket-home-indicator {
+  position: absolute;
+  bottom: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 105px;
+  height: 4px;
+  border-radius: 5px;
+  background: white;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .ticket-container {
+    max-width: 560px;
+    min-height: 1050px;
+    padding: 24px 30px 120px;
+  }
+
+  .poster-stack {
+    height: 460px;
+  }
+
+  .poster-stack img {
+    width: 48%;
+    height: 410px;
+  }
+
+  .poster-stack .poster-main {
+    width: 49%;
+    height: 420px;
+  }
+
+  .ticket-movie-info h2 {
+    font-size: 24px;
+  }
+
+  .digital-ticket {
+    max-width: 430px;
+  }
+
+  .choose-seats-button {
+    max-width: 430px;
+  }
+}
+
+/* =========================================
+   DESKTOP LAYOUT
+========================================= */
+
+@media (min-width: 900px) {
+
+  .ticket-page {
+    padding: 45px 25px;
+    align-items: center;
+  }
+
+  .ticket-container {
+    width: 100%;
+    max-width: 1200px;
+    min-height: 900px;
+    padding: 28px 45px 22px;
+
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 0.95fr);
+
+    grid-template-rows:
+      55px
+      auto
+      auto
+      auto
+      75px;
+
+    grid-template-areas:
+      "header header"
+      "poster movie"
+      "poster details"
+      "poster action"
+      "nav nav";
+
+    column-gap: 55px;
+    row-gap: 12px;
+
+    align-items: center;
+  }
+
+  /* Header */
+
+  .ticket-header {
+    grid-area: header;
+    width: 100%;
+  }
+
+  .ticket-header h2 {
+    font-size: 19px;
+  }
+
+  /* Posters stay in the left column */
+
+  .poster-stack {
+    grid-area: poster;
+    width: 100%;
+    height: 620px;
+    min-height: 0;
+    margin: 0;
+    align-self: center;
+  }
+
+  .poster-stack img {
+    width: 62%;
+    max-width: 310px;
+    height: 510px;
+  }
+
+  .poster-back-left {
+    transform: translateX(-85px) rotate(-5deg) scale(.88);
+  }
+
+  .poster-back-right {
+    transform: translateX(85px) rotate(5deg) scale(.88);
+  }
+
+  .poster-stack .poster-main {
+    width: 63%;
+    max-width: 315px;
+    height: 530px;
+  }
+
+  /* Movie title stays above the ticket */
+
+  .ticket-movie-info {
+    grid-area: movie;
+    width: 100%;
+    max-width: 480px;
+    justify-self: center;
+    align-self: end;
+    padding: 10px 10px 15px;
+  }
+
+  .ticket-movie-info h2 {
+    font-size: 25px;
+  }
+
+  .ticket-movie-info p {
+    font-size: 14px;
+  }
+
+  .ticket-movie-meta {
+    font-size: 13px;
+  }
+
+  /* Ticket stays in the right column */
+
+  .digital-ticket {
+    grid-area: details;
+    width: 100%;
+    max-width: 480px;
+    justify-self: center;
+    align-self: center;
+    margin: 0;
+    padding: 28px 30px 20px;
+  }
+
+  .ticket-details {
+    gap: 25px 20px;
+  }
+
+  .ticket-details strong {
+    font-size: 14px;
+  }
+
+  .ticket-details span {
+    font-size: 12px;
+  }
+
+  .ticket-total {
+    margin-top: 20px;
+    padding-top: 16px;
+  }
+
+  .ticket-total span {
+    font-size: 13px;
+  }
+
+  .ticket-total strong {
+    font-size: 19px;
+  }
+
+  .barcode {
+    height: 70px;
+  }
+
+  /* Button below the ticket */
+
+  .choose-seats-button {
+    grid-area: action;
+    width: 100%;
+    max-width: 480px;
+    justify-self: center;
+    align-self: start;
+    margin: 0;
+    min-height: 52px;
+    font-size: 14px;
+  }
+
+  /* Navigation stays at the bottom */
+
+  .ticket-bottom-nav {
+    grid-area: nav;
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    min-height: 70px;
+    border: 1px solid #49345f;
+    border-radius: 15px;
+    padding: 10px 20px;
+  }
+
+  .bottom-nav-item {
+    font-size: 11px;
+  }
+
+  .ticket-home-indicator {
+    display: none;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+  .ticket-page {
+    padding: 0;
+  }
+
+  .ticket-container {
+    min-height: 980px;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .poster-stack {
+    height: 350px;
+  }
+
+  .poster-stack img {
+    height: 315px;
+  }
+
+  .poster-stack .poster-main {
+    height: 325px;
+  }
+
+  .digital-ticket {
+    padding: 18px 15px;
+  }
+
+  .ticket-movie-info h2 {
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,533 @@
+
+.admin-movies-page {
+  min-height: 100vh;
+  padding: 35px 18px;
+  display: flex;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 15% 20%, #48105b, transparent 40%),
+    radial-gradient(ellipse at 85% 85%, #064b50, transparent 40%),
+    #0d0820;
+  color: white;
+}
+
+.admin-movies-container {
+  width: 100%;
+  max-width: 1150px;
+  padding: 30px;
+  border: 1px solid #49345f;
+  border-radius: 28px;
+  background: linear-gradient(160deg, #211035, #100b24 70%, #15112d);
+  box-shadow: 0 0 45px #0008;
+}
+
+.admin-movies-container * {
+  box-sizing: border-box;
+}
+
+/* Header */
+
+.admin-movies-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #49345f;
+}
+
+.admin-back-button {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: white;
+  text-decoration: none;
+  border: 1px solid #58416d;
+  border-radius: 50%;
+}
+
+.admin-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex: 1;
+}
+
+.admin-heading-icon {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  color: white;
+  background: linear-gradient(135deg, #a844dc, #e34bb9);
+}
+
+.admin-heading h1 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.admin-heading p {
+  margin-top: 5px;
+  color: #a99bb8;
+  font-size: 11px;
+}
+
+.admin-label {
+  padding: 8px 13px;
+  color: #19ddc0;
+  background: #19ddc014;
+  border: 1px solid #19ddc044;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* Dashboard Summary */
+
+.admin-movie-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 25px 0 35px;
+}
+
+.admin-movie-summary div {
+  padding: 19px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #1a112e;
+  border: 1px solid #49345f;
+  border-radius: 15px;
+}
+
+.admin-movie-summary span {
+  color: #a99bb8;
+  font-size: 11px;
+}
+
+.admin-movie-summary strong {
+  color: #19ddc0;
+  font-size: 25px;
+}
+
+/* Section Headings */
+
+.admin-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 23px;
+}
+
+.admin-section-heading h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.admin-section-heading p {
+  margin-top: 6px;
+  color: #a99bb8;
+  font-size: 11px;
+}
+
+/* Form */
+
+.admin-movie-form-section {
+  padding: 25px;
+  background: #1a112e;
+  border: 1px solid #49345f;
+  border-radius: 20px;
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.admin-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.admin-field label {
+  color: #ded4e9;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-field input,
+.admin-field textarea {
+  width: 100%;
+  min-height: 45px;
+  padding: 12px 14px;
+  border: 1px solid #59436f;
+  border-radius: 10px;
+  outline: none;
+  background: #110b20;
+  color: white;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.admin-field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.admin-field input::placeholder,
+.admin-field textarea::placeholder {
+  color: #80728e;
+}
+
+.admin-field input:focus,
+.admin-field textarea:focus {
+  border-color: #19ddc0;
+  box-shadow: 0 0 0 2px #19ddc018;
+}
+
+.admin-field input[type="date"] {
+  color-scheme: dark;
+}
+
+/* Save and Cancel */
+
+.admin-save-button {
+  min-height: 48px;
+  min-width: 165px;
+  margin-top: 25px;
+  padding: 0 20px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  border: none;
+  border-radius: 11px;
+  color: white;
+  background: linear-gradient(100deg, #b01681, #05bfa9);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-save-button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.admin-cancel-button,
+.admin-refresh-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid #59436f;
+  border-radius: 9px;
+  color: white;
+  background: #291b3e;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* Messages */
+
+.admin-message {
+  margin-top: 20px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.error-message {
+  color: #ff9b9b;
+  background: #ff555514;
+  border: 1px solid #ff555544;
+}
+
+.success-message {
+  color: #19ddc0;
+  background: #19ddc014;
+  border: 1px solid #19ddc044;
+}
+
+/* Movie Collection */
+
+.admin-movie-list-section {
+  margin-top: 40px;
+}
+
+.admin-search {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 0 14px;
+  color: #a99bb8;
+  background: #110b20;
+  border: 1px solid #49345f;
+  border-radius: 11px;
+}
+
+.admin-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+  font-size: 12px;
+}
+
+.admin-search input::placeholder {
+  color: #80728e;
+}
+
+.admin-empty-message {
+  padding: 30px;
+  text-align: center;
+  color: #a99bb8;
+  font-size: 12px;
+  border: 1px dashed #58416d;
+  border-radius: 13px;
+}
+
+/* Movie Cards */
+
+.admin-movie-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.admin-movie-card {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 15px;
+  background: #1a112e;
+  border: 1px solid #49345f;
+  border-radius: 15px;
+}
+
+.admin-movie-poster {
+  width: 75px;
+  height: 105px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 9px;
+  background: #291b3e;
+}
+
+.admin-movie-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-movie-details h3 {
+  margin: 0;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.admin-movie-details p {
+  margin: 7px 0;
+  color: #a99bb8;
+  font-size: 11px;
+}
+
+.admin-movie-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.admin-movie-meta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #f2c96b;
+  font-size: 11px;
+}
+
+.admin-movie-details small {
+  display: block;
+  margin-top: 9px;
+  color: #80728e;
+  font-size: 10px;
+}
+
+/* Actions */
+
+.admin-movie-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.edit-movie-button,
+.delete-movie-button {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #59436f;
+  border-radius: 10px;
+  color: white;
+  background: #291b3e;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.edit-movie-button:hover {
+  color: #19ddc0;
+  border-color: #19ddc0;
+}
+
+.delete-movie-button:hover {
+  color: #ff8585;
+  border-color: #ff8585;
+}
+
+/* Tablet */
+
+@media (max-width: 750px) {
+  .admin-movies-container {
+    padding: 22px;
+  }
+
+  .admin-movie-card {
+    gap: 12px;
+  }
+
+  .admin-movie-poster {
+    width: 65px;
+    height: 90px;
+  }
+
+  .admin-movie-actions {
+    flex-direction: column;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 520px) {
+  .admin-movies-page {
+    padding: 0;
+  }
+
+  .admin-movies-container {
+    min-height: 100vh;
+    padding: 20px 14px;
+    border-radius: 0;
+    border: none;
+  }
+
+  .admin-heading h1 {
+    font-size: 15px;
+  }
+
+  .admin-heading p {
+    font-size: 9px;
+  }
+
+  .admin-heading-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .admin-label {
+    padding: 7px 9px;
+    font-size: 8px;
+  }
+
+  .admin-movie-summary {
+    gap: 9px;
+    margin: 22px 0 28px;
+  }
+
+  .admin-movie-summary div {
+    padding: 12px 9px;
+    gap: 8px;
+  }
+
+  .admin-movie-summary span {
+    font-size: 9px;
+  }
+
+  .admin-movie-summary strong {
+    font-size: 19px;
+  }
+
+  .admin-movie-form-section {
+    padding: 17px 13px;
+  }
+
+  .admin-section-heading h2 {
+    font-size: 16px;
+  }
+
+  .admin-form-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .admin-field.full-width {
+    grid-column: auto;
+  }
+
+  .admin-movie-card {
+    align-items: flex-start;
+    padding: 11px;
+    gap: 10px;
+  }
+
+  .admin-movie-poster {
+    width: 57px;
+    height: 82px;
+  }
+
+  .admin-movie-details h3 {
+    font-size: 12px;
+  }
+
+  .admin-movie-details p {
+    font-size: 10px;
+  }
+
+  .admin-movie-meta {
+    gap: 8px;
+  }
+
+  .admin-movie-meta span {
+    font-size: 9px;
+  }
+
+  .admin-movie-actions {
+    gap: 6px;
+  }
+
+  .edit-movie-button,
+  .delete-movie-button {
+    width: 31px;
+    height: 31px;
+  }
+}
+
+.admin-schedule-link{display:inline-flex;align-items:center;padding:9px 12px;border:1px solid #19ddc055;border-radius:9px;color:#19ddc0;text-decoration:none;font-size:11px;font-weight:700;white-space:nowrap}.admin-schedule-link:hover{background:#19ddc014}

@@ -1,0 +1,595 @@
+
+/* =========================================
+   MAIN PAGE
+========================================= */
+
+.seat-page {
+  min-height: 100vh;
+  width: 100%;
+  padding: 30px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background:
+    radial-gradient(ellipse at 15% 20%, #48105b, transparent 40%),
+    radial-gradient(ellipse at 85% 85%, #064b50, transparent 40%),
+    #0d0820;
+}
+
+.seat-container {
+  width: 100%;
+  max-width: 520px;
+  min-height: 850px;
+  padding: 22px;
+  border: 1px solid #49345f;
+  border-radius: 32px;
+  background: linear-gradient(160deg, #211035, #100b24 70%, #15112d);
+  box-shadow: 0 0 45px #0008;
+  color: white;
+  box-sizing: border-box;
+}
+
+.seat-container * {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.seat-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.seat-back {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #58416d;
+  border-radius: 50%;
+  color: white;
+  text-decoration: none;
+}
+
+.seat-header div {
+  flex: 1;
+  min-width: 0;
+}
+
+.seat-header h1 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.seat-header p {
+  color: #a99bb8;
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+/* =========================================
+   SELECTED MOVIE CARD
+========================================= */
+
+.selected-movie-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 28px;
+  padding: 13px;
+  border: 1px solid #49345f;
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.selected-movie-poster {
+  width: 75px;
+  height: 105px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px #0007;
+}
+
+.selected-movie-details {
+  min-width: 0;
+}
+
+.selected-movie-details h2 {
+  margin: 0 0 7px;
+  color: white;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.selected-movie-details p {
+  margin: 0;
+  color: #a99bb8;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.selected-movie-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 13px;
+  margin-top: 12px;
+  color: #f2c96b;
+  font-size: 11px;
+}
+
+.selected-movie-meta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* =========================================
+   CINEMA INFORMATION
+========================================= */
+
+.cinema-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 25px 0 30px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid #49345f;
+}
+
+.cinema-info h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.cinema-info p {
+  margin-top: 7px;
+  color: #a99bb8;
+  font-size: 11px;
+}
+
+.screen-badge {
+  flex-shrink: 0;
+  padding: 8px 11px;
+  color: #19ddc0;
+  background: #19ddc014;
+  border: 1px solid #19ddc044;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   CINEMA SCREEN
+========================================= */
+
+.screen-area {
+  position: relative;
+  width: 85%;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.screen-glow {
+  position: absolute;
+  width: 100%;
+  height: 60px;
+  top: -20px;
+  background: #14d9bd;
+  opacity: .13;
+  filter: blur(30px);
+}
+
+.screen {
+  width: 100%;
+  height: 35px;
+  border-top: 3px solid #22e5ca;
+  border-radius: 50% 50% 0 0;
+  box-shadow: 0 -8px 25px #18dfc34a;
+  transform: perspective(100px) rotateX(-10deg);
+}
+
+.screen-area span {
+  color: #9b8baa;
+  font-size: 9px;
+  letter-spacing: 4px;
+}
+
+/* =========================================
+   SEAT GRID
+========================================= */
+
+.seat-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.seat-row {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 5px;
+}
+
+.row-label {
+  color: #9c8eaa;
+  font-size: 10px;
+  text-align: center;
+}
+
+.seats {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.seat {
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  border-radius: 7px 7px 4px 4px;
+  display: grid;
+  place-items: center;
+  transition: .2s;
+  cursor: pointer;
+}
+
+.seat.available {
+  background: #38274e;
+  color: #b9a7ca;
+  border: 1px solid #68517b;
+}
+
+.seat.selected {
+  background: linear-gradient(135deg, #d22a9b, #0bd4b9);
+  color: white;
+  box-shadow: 0 0 15px #16d9bd50;
+}
+
+.seat.reserved {
+  background: #171124;
+  color: #554961;
+  border: 1px solid #30243e;
+  cursor: not-allowed;
+}
+
+.seat:not(:disabled):hover {
+  transform: translateY(-3px);
+  border-color: #19dfc1;
+}
+
+/* =========================================
+   SEAT LEGEND
+========================================= */
+
+.seat-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin: 35px 0;
+}
+
+.seat-legend div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.seat-legend small {
+  color: #c4b5d1;
+  font-size: 10px;
+}
+
+.legend-seat {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.legend-seat.available {
+  background: #68517b;
+}
+
+.legend-seat.selected {
+  background: #17d8bd;
+}
+
+.legend-seat.reserved {
+  background: #554961;
+}
+
+/* =========================================
+   BOOKING SUMMARY
+========================================= */
+
+.seat-summary {
+  padding: 20px;
+  border: 1px solid #49345f;
+  border-radius: 20px;
+  background: #1a112e;
+}
+
+.summary-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.summary-top div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.summary-top span {
+  color: #a99bb8;
+  font-size: 10px;
+}
+
+.summary-top strong {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.total-price {
+  color: #19dfc1;
+  font-size: 17px !important;
+}
+
+/* =========================================
+   TICKET COUNTER
+========================================= */
+
+.ticket-counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.ticket-counter button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #705781;
+  border-radius: 50%;
+  background: #291b3e;
+  color: white;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.ticket-counter button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.ticket-counter span {
+  font-size: 12px;
+  color: white;
+}
+
+/* =========================================
+   CONFIRM BOOKING
+========================================= */
+
+.confirm-booking {
+  width: 100%;
+  min-height: 53px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(100deg, #b01681, #05bfa9);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 18px;
+  cursor: pointer;
+}
+
+.confirm-booking:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.confirm-booking span {
+  font-size: 15px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (min-width: 600px) {
+  .seat-container {
+    max-width: 650px;
+    padding: 30px;
+  }
+
+  .selected-movie-poster {
+    width: 90px;
+    height: 120px;
+  }
+
+  .selected-movie-details h2 {
+    font-size: 18px;
+  }
+
+  .seats {
+    gap: 11px;
+  }
+
+  .seat {
+    max-width: 43px;
+    justify-self: center;
+  }
+}
+
+/* =========================================
+   DESKTOP
+========================================= */
+
+@media (min-width: 900px) {
+  .seat-page {
+    align-items: center;
+    padding: 40px;
+  }
+
+  .seat-container {
+    max-width: 1100px;
+    min-height: 760px;
+    padding: 35px 55px;
+  }
+
+  .seat-header h1 {
+    font-size: 23px;
+  }
+
+  .selected-movie-card {
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 17px;
+  }
+
+  .selected-movie-poster {
+    width: 100px;
+    height: 135px;
+  }
+
+  .selected-movie-details h2 {
+    font-size: 20px;
+  }
+
+  .selected-movie-details p {
+    font-size: 13px;
+  }
+
+  .cinema-info {
+    max-width: 700px;
+    margin: 30px auto;
+  }
+
+  .cinema-info h2 {
+    font-size: 19px;
+  }
+
+  .screen-area {
+    max-width: 650px;
+    margin: 0 auto 55px;
+  }
+
+  .screen {
+    height: 45px;
+  }
+
+  .seat-grid {
+    max-width: 700px;
+    margin: auto;
+    gap: 18px;
+  }
+
+  .seats {
+    gap: 15px;
+  }
+
+  .seat {
+    max-width: 50px;
+    border-radius: 9px 9px 5px 5px;
+  }
+
+  .seat-legend {
+    margin: 35px 0;
+  }
+
+  .seat-summary {
+    max-width: 700px;
+    margin: auto;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .seat-page {
+    padding: 0;
+  }
+
+  .seat-container {
+    border-radius: 0;
+    border: none;
+    padding: 18px 12px;
+  }
+
+  .selected-movie-card {
+    gap: 11px;
+    padding: 10px;
+  }
+
+  .selected-movie-poster {
+    width: 65px;
+    height: 90px;
+  }
+
+  .selected-movie-details h2 {
+    font-size: 13px;
+  }
+
+  .selected-movie-details p {
+    font-size: 10px;
+  }
+
+  .seats {
+    gap: 4px;
+  }
+
+  .seat {
+    border-radius: 5px;
+  }
+
+  .seat-legend {
+    gap: 15px;
+  }
+
+  .seat-summary {
+    padding: 15px;
+  }
+}
+
+
+.seat-message {
+  margin: 18px 0;
+  color: #b9a7ca;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.seat-error {
+  padding: 11px 13px;
+  border: 1px solid #ff777755;
+  border-radius: 10px;
+  background: #ff555514;
+  color: #ffaaaa;
+}
+
+.confirm-booking:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}

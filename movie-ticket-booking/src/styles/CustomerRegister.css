@@ -1,0 +1,260 @@
+
+.customer-register-page {
+  min-height: 100vh;
+  padding: 25px 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 15% 20%, #48105b, transparent 40%),
+    radial-gradient(ellipse at 85% 85%, #064b50, transparent 40%),
+    #0d0820;
+}
+
+.customer-register-card {
+  width: 100%;
+  max-width: 470px;
+  padding: 32px;
+  border: 1px solid #49345f;
+  border-radius: 25px;
+  background: linear-gradient(160deg, #211035, #100b24 70%, #15112d);
+  box-shadow: 0 0 45px #0008;
+  color: white;
+}
+
+.customer-register-card * {
+  box-sizing: border-box;
+}
+
+.register-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #a99bb8;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.register-back:hover {
+  color: #19ddc0;
+}
+
+.register-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  margin-top: 30px;
+}
+
+.register-logo {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #a844dc, #e34bb9);
+}
+
+.register-brand h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.register-brand h1 span {
+  color: #e65bd0;
+}
+
+.register-heading {
+  margin: 30px 0 25px;
+  text-align: center;
+}
+
+.register-heading > span {
+  color: #19ddc0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.register-heading h2 {
+  margin: 12px 0 8px;
+  font-size: 27px;
+}
+
+.register-heading p {
+  margin: 0;
+  color: #a99bb8;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.customer-register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.register-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.register-field label {
+  color: #ded4e9;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.register-input {
+  min-height: 48px;
+  padding: 0 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #59436f;
+  border-radius: 10px;
+  background: #110b20;
+  color: #a99bb8;
+}
+
+.register-input:focus-within {
+  border-color: #19ddc0;
+  box-shadow: 0 0 0 2px #19ddc018;
+}
+
+.register-input input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+  font-size: 12px;
+}
+
+.register-input input::placeholder {
+  color: #80728e;
+}
+
+.register-password-toggle {
+  padding: 5px;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  color: #a99bb8;
+  cursor: pointer;
+}
+
+.register-password-toggle:hover {
+  color: #19ddc0;
+}
+
+.register-field small {
+  color: #80728e;
+  font-size: 10px;
+}
+
+.register-error {
+  padding: 12px;
+  border: 1px solid #ff555544;
+  border-radius: 9px;
+  background: #ff555514;
+  color: #ff9b9b;
+  font-size: 12px;
+}
+
+.register-submit-button {
+  min-height: 50px;
+  margin-top: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(100deg, #b01681, #05bfa9);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.register-submit-button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.register-spinner {
+  animation: register-spin 1s linear infinite;
+}
+
+@keyframes register-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.register-login-link {
+  margin-top: 24px;
+  text-align: center;
+  color: #a99bb8;
+  font-size: 11px;
+}
+
+.register-login-link a {
+  color: #19ddc0;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.register-login-link a:hover {
+  text-decoration: underline;
+}
+
+.register-footer {
+  margin-top: 22px;
+  padding-top: 17px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid #49345f;
+  color: #a99bb8;
+  font-size: 10px;
+}
+
+.register-redirect {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  background: #0d0820;
+  color: white;
+}
+
+.register-redirect a {
+  color: #19ddc0;
+}
+
+@media (max-width: 480px) {
+  .customer-register-page {
+    padding: 15px;
+  }
+
+  .customer-register-card {
+    padding: 25px 19px;
+    border-radius: 20px;
+  }
+
+  .register-heading h2 {
+    font-size: 24px;
+  }
+}
